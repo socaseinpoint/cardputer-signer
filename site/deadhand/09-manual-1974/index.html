@@ -41,8 +41,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}td{border:1px solid #2a
 <pre>cd firmware/deadhand
 pio run -t upload
 
-deadhand run --interval 40m -- your-command</pre>
-<p style="font-size:14px;margin-top:6px">Requires PlatformIO and an M5 Cardputer ADV. The host program (tools/deadhand) is in preparation. See also the <a href="../../../README.md">repository README</a>.</p>
+deadhand run --interval 40m --grace 5m -- your-command</pre>
+<p style="font-size:14px;margin-top:6px">Requires PlatformIO and an M5 Cardputer ADV. Pair once with <code>deadhand pair</code>. Host program: tools/deadhand. Experimental: the firmware builds, but it has not been run on hardware yet. See also the <a href="../../../README.md">repository README</a>.</p>
 
 <h2><span>5</span>Specifications</h2>
 <table><tr><td>Hardware</td><td>M5 Cardputer ADV, ESP32-S3</td></tr><tr><td>Display</td><td>240 x 135 px</td></tr><tr><td>Signature</td><td>ed25519, key generated on the device</td></tr><tr><td>Interval</td><td>Set by the operator</td></tr><tr><td>Licence</td><td>MIT, open source</td></tr></table>

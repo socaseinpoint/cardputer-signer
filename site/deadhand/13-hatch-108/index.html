@@ -50,8 +50,8 @@ a{color:#d6ffd6}
 
 <h2>Enter the numbers</h2>
 <pre>cd firmware/deadhand &amp;&amp; pio run -t upload
-deadhand run --interval 40m -- your-command</pre>
-<p style="font-size:13px;margin-top:8px">The <code>deadhand</code> host tool (tools/deadhand) is still being written. See the <a href="../../../README.md">repository README</a>.</p>
+deadhand run --interval 40m --grace 5m -- your-command</pre>
+<p style="font-size:13px;margin-top:8px">Pair once with <code>deadhand pair</code>. Host tool: tools/deadhand. Experimental: the firmware builds, but it has not been run on hardware yet. See the <a href="../../../README.md">repository README</a>.</p>
 
 <h2>Warning</h2>
 <div class="lim">Prototype. The private key is in ESP32 NVS with no flash encryption or secure boot: physical access plus USB means key extraction. The supervisor is only as strong as the host. It will not save the island.</div>

@@ -48,8 +48,8 @@ footer{text-align:center;padding:36px 0 50px;color:#8a6bbb;letter-spacing:.15em}
 
 <h2>Insert coin</h2>
 <pre>cd firmware/deadhand &amp;&amp; pio run -t upload
-deadhand run --interval 40m -- your-command</pre>
-<p style="font-size:13px;margin-top:8px">Host tool tools/deadhand is still being written. Manual: <a href="../../../README.md">README</a></p>
+deadhand run --interval 40m --grace 5m -- your-command</pre>
+<p style="font-size:13px;margin-top:8px">Pair once with <code>deadhand pair</code>. Host tool: tools/deadhand. EXPERIMENTAL: the firmware builds, not run on hardware yet. Manual: <a href="../../../README.md">README</a></p>
 
 <h2>Cheat codes (the honest ones)</h2>
 <div class="lim">Prototype build. The private key is stored in ESP32 NVS with no flash encryption or secure boot; anybody holding the device can dump it over USB. The supervisor is only as strong as the host. Not tournament legal.</div>

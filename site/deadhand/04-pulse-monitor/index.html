@@ -54,8 +54,8 @@ footer{padding:36px 0 50px;color:#5fbf9a;font:12px ui-monospace,Menlo,monospace}
 
 <h2>Connect</h2>
 <pre>cd firmware/deadhand &amp;&amp; pio run -t upload
-deadhand run --interval 40m -- your-command</pre>
-<p style="margin-top:10px;font-size:14px;color:#a8c9bb">The host tool <code>deadhand</code> (tools/deadhand) is still being written. See the <a href="../../../README.md">repository README</a>.</p>
+deadhand run --interval 40m --grace 5m -- your-command</pre>
+<p style="margin-top:10px;font-size:14px;color:#a8c9bb">Pair once with <code>deadhand pair</code>. Host tool: tools/deadhand (also <code>listen</code> and <code>hook</code>). Experimental: the firmware builds, but it has not been run on hardware yet. See the <a href="../../../README.md">repository README</a>.</p>
 
 <h2>Contraindications</h2>
 <div class="lim">Prototype, not a medical or safety device. The private key is stored in ESP32 NVS without flash encryption or secure boot, so physical access means key extraction. The supervisor is only as strong as the host it runs on.</div>

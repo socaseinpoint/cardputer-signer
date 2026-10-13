@@ -28,9 +28,9 @@ explaining why. Open source. MIT. Flash it yourself.</pre>
 <text x="6" y="100" font-size="34" font-weight="700" fill="#e8ffe8">T-40:00</text><text x="6" y="124" fill="#ffd24d">[BTN] i am here</text></g></svg>
 
 <div class="sec"><pre class="y">## HOW</pre>
-<pre>[1] deadhand run --interval 40m -- cmd     wrap the job
+<pre>[1] deadhand run --interval 40m --grace 5m -- cmd   wrap the job
 [2] press side button                      device signs "alive"
-[3] no valid sig in 40m                    job killed, reason logged</pre></div>
+[3] no valid sig in 40m + 5m grace         job killed, reason logged</pre></div>
 
 <div class="sec"><pre class="y">## WHO NEEDS THIS</pre>
 <pre>* overnight coding/research agents
@@ -42,8 +42,8 @@ explaining why. Open source. MIT. Flash it yourself.</pre>
 
 <div class="sec"><pre class="y">## RUN</pre>
 <pre class="w">$ cd firmware/deadhand &amp;&amp; pio run -t upload
-$ deadhand run --interval 40m -- your-command</pre>
-<pre class="d"># host tool: tools/deadhand (in progress). docs: <a href="../../../README.md">README.md</a></pre></div>
+$ deadhand run --interval 40m --grace 5m -- your-command</pre>
+<pre class="d"># pair once: deadhand pair. also: listen, hook. EXPERIMENTAL: firmware builds, not run on hardware yet. docs: <a href="../../../README.md">README.md</a></pre></div>
 
 <div class="sec"><pre class="y">## LIMITS</pre>
 <div class="box">PROTOTYPE. Key lives in ESP32 NVS. No flash encryption, no secure boot. USB access = key extraction. The supervisor is only as strong as your host. Not a vault.</div></div>
