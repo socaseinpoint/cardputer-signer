@@ -1,0 +1,11 @@
+test-keys/
+state/
+.venv/
+.pio/
+backup/
+photos/
+live-log*
+__pycache__/
+.pytest_cache/
+*.key.json
+device.pub.json
