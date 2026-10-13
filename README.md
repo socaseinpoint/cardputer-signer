@@ -17,6 +17,7 @@ When an agent wants to do something risky (for example `git push origin main`), 
 - `firmware/signer/` - PlatformIO firmware for the Cardputer ADV.
 - `signcheck/` - verifier, a device emulator for tests (`signcheck sign`, test keys only), and tests.
 - `tools/cardputer-sign` - host client: sends a request to the device and verifies the reply. `--save-response PATH` stores the signed reply.
+- `firmware/deadhand/` - the dead man's switch firmware; `tools/deadhand/` - its host side (`deadhand run|listen|hook|pair|status`).
 - `tools/forgery-check` - takes a saved reply, checks that tampered text gives `bad_sig` and a repeat gives `replay`.
 
 ## Build and flash
@@ -33,6 +34,19 @@ Create a Python 3.12 venv with `cryptography` (and `pyserial`, `bleak` for the d
     tools/cardputer-sign pubkey --save        # trust the device key once
     tools/cardputer-sign sign --kind perm --id demo-1 --text "git push origin main"
     signcheck/run-tests.sh                    # needs pytest in signcheck/.venv
+
+## deadhand: a dead man's switch
+
+A second firmware for the same hardware. A long-running process (an overnight agent run, a render, a trading bot) keeps going only while you press the side button every N minutes. Each press is a signed pulse; if the host stops seeing valid pulses, it stops the process and logs why. Because the key is on the device and only the button uses it, the watched process cannot extend its own leash.
+
+    # one-time: build, flash and trust the key
+    (cd firmware/deadhand && pio run -t upload --upload-port /dev/cu.usbmodemXXXX)
+    tools/deadhand/deadhand pair --source usb
+
+    # run anything under the switch: press the button every 40 minutes, 5 minutes of grace
+    tools/deadhand/deadhand run --interval 40m --grace 5m -- ./overnight.sh
+
+Examples: an overnight coding-agent session, a long script or data migration, a trading bot that should not run unattended, a render farm job, a model training run on rented GPUs, a robot or lab rig, a "while I am at my desk" access window. For Claude Code there is also a `PreToolUse` hook that refuses tool calls when the last pulse is too old. Details: [firmware/deadhand/README.md](firmware/deadhand/README.md) (device, settings) and [tools/deadhand/README.md](tools/deadhand/README.md) (host side).
 
 ## Protocol
 
