@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEADHAND - vital signs for your long-running process</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#05080a;color:#c8e6d8;font:16px/1.55 "Helvetica Neue",Arial,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:0 22px}
+.bar{display:flex;gap:18px;padding:12px 0;border-bottom:1px solid #1d3a30;font:12px ui-monospace,Menlo,monospace;color:#5fbf9a;text-transform:uppercase;letter-spacing:.12em}
+.bar span:last-child{margin-left:auto;color:#ff4d5e}
+.mon{margin:28px 0;border:1px solid #1d3a30;background:#02100c;padding:18px;display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.ecg svg{width:100%;height:auto;display:block}
+.vit{display:flex;flex-direction:column;gap:12px}
+.vit div{border-left:3px solid #3ff0a4;padding-left:12px;font-family:ui-monospace,Menlo,monospace}
+.vit small{display:block;color:#5fbf9a;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.vit b{font-size:44px;line-height:1;color:#3ff0a4}
+.vit div.a{border-color:#ffb020}.vit div.a b{color:#ffb020}
+h1{font:300 clamp(36px,6vw,68px)/1.05 "Helvetica Neue",Arial,sans-serif;color:#e8fff6;margin:30px 0 14px}
+h1 b{color:#3ff0a4;font-weight:700}
+.lead{max-width:40em;font-size:18px;color:#a8c9bb}
+h2{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.25em;text-transform:uppercase;color:#3ff0a4;margin:48px 0 16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{border:1px solid #1d3a30;padding:16px;background:#071410;font-size:14px;color:#a8c9bb}
+.card b{display:block;color:#e8fff6;font-size:16px;margin-bottom:4px}
+.card i{font:normal 700 24px ui-monospace,Menlo,monospace;color:#3ff0a4;display:block}
+pre{background:#02100c;border:1px solid #1d3a30;padding:16px;overflow:auto;color:#3ff0a4;font:14px/1.7 ui-monospace,Menlo,monospace}
+a{color:#3ff0a4}
+.lim{border:1px solid #ffb020;color:#ffd488;padding:16px;font-size:14px}
+footer{padding:36px 0 50px;color:#5fbf9a;font:12px ui-monospace,Menlo,monospace}
+.line{}
+
+@media(max-width:780px){.mon,.g3{grid-template-columns:1fr}.vit b{font-size:34px}}
+</style></head><body><div class="w">
+<div class="bar"><span>DEADHAND monitor</span><span>MIT</span><span>M5 Cardputer ADV</span><span>SIGNED PULSE</span></div>
+<div class="mon"><div class="ecg"><svg viewBox="0 0 600 160"><g stroke="#0e2a22" stroke-width="1"><path d="M0 40H600M0 80H600M0 120H600M100 0V160M200 0V160M300 0V160M400 0V160M500 0V160"/></g>
+<polyline class="line" fill="none" stroke="#3ff0a4" stroke-width="2.5" points="0,80 70,80 80,70 90,80 130,80 145,80 152,30 160,130 170,60 178,80 260,80 280,72 300,80 340,80 355,80 362,30 370,130 380,60 388,80 470,80 490,72 510,80 600,80"/>
+<text x="10" y="20" font-family="monospace" font-size="12" fill="#5fbf9a">PULSE  1 per 40 min  ed25519</text></svg></div>
+<div class="vit"><div><small>Next beat due</small><b>40:00</b></div><div><small>Signature</small><b>OK</b></div><div class="a"><small>Process</small><b>ALIVE</b></div></div></div>
+
+<h1>Your agent has a <b>pulse</b>.<br>You are the heart.</h1>
+<p class="lead">DEADHAND keeps a long-running process alive only while a human confirms, every N minutes, with one press of a button on an M5 Cardputer. The beat is signed with a key that never leaves the device. A flat line means the process is stopped and the log says why.</p>
+
+<h2>Monitoring protocol</h2><div class="g3">
+<div class="card"><i>01</i><b>Attach</b>Run your command under <code>deadhand run</code> with an interval.</div>
+<div class="card"><i>02</i><b>Beat</b>The device counts down on its 240x135 screen and beeps before time is up. Press once, and a signed beat goes to the host.</div>
+<div class="card"><i>03</i><b>Flatline</b>No valid beat in the window: the process is stopped, the reason is written to the log.</div></div>
+
+<h2>Patients</h2><div class="g3">
+<div class="card"><b>Overnight agents</b>Coding, research and data loops.</div>
+<div class="card"><b>Trading and payment bots</b>Money flows only while a human is present.</div>
+<div class="card"><b>Mailers</b>Outreach to real people.</div>
+<div class="card"><b>Renders and training</b>Hours of GPU, one button.</div>
+<div class="card"><b>Home automation</b>Heating, watering, doors default to off.</div>
+<div class="card"><b>Scrapers, migrations</b>Anything with an endless loop.</div></div>
+
+<h2>Connect</h2>
+<pre>cd firmware/deadhand &amp;&amp; pio run -t upload
+deadhand run --interval 40m -- your-command</pre>
+<p style="margin-top:10px;font-size:14px;color:#a8c9bb">The host tool <code>deadhand</code> (tools/deadhand) is still being written. See the <a href="../../../README.md">repository README</a>.</p>
+
+<h2>Contraindications</h2>
+<div class="lim">Prototype, not a medical or safety device. The private key is stored in ESP32 NVS without flash encryption or secure boot, so physical access means key extraction. The supervisor is only as strong as the host it runs on.</div>
+<footer>DEADHAND - open source - MIT</footer></div></body></html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEADHAND - the arcade game where you press one button</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#10002b;color:#fff;font:15px/1.6 "Courier New",ui-monospace,monospace;background-image:linear-gradient(#10002b,#240046)}
+.w{max-width:1000px;margin:0 auto;padding:18px}
+.hud{display:flex;justify-content:space-between;color:#ffe600;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px}
+h1{font:900 clamp(40px,10vw,110px)/1 "Courier New",monospace;text-align:center;margin:30px 0 4px;color:#ff2e97;text-shadow:4px 4px 0 #00e5ff,8px 8px 0 #10002b;letter-spacing:.04em}
+.sub{text-align:center;color:#00e5ff;letter-spacing:.2em;text-transform:uppercase}
+.cab{margin:30px auto;max-width:620px;background:#1a1a1a;border:6px solid #ff2e97;border-radius:16px;padding:18px;box-shadow:0 0 30px #ff2e9780}
+.cab svg{width:100%;height:auto;display:block;image-rendering:pixelated;border:4px solid #000}
+.cab p{text-align:center;margin-top:12px;color:#ffe600;animation:bl 1s steps(1) infinite;font-weight:700}
+@keyframes bl{50%{opacity:0}}
+h2{color:#ffe600;text-transform:uppercase;letter-spacing:.15em;margin:44px 0 14px;font-size:20px}
+h2:before{content:"> "}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lv div{border:3px solid #00e5ff;padding:14px;background:rgba(0,229,255,.06)}
+.lv b{display:block;color:#ff2e97;font-size:20px;margin-bottom:4px}
+.pw{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pw div{border:3px solid #ffe600;padding:10px 14px}
+.pw b{color:#ffe600}
+pre{background:#000;border:3px solid #39ff14;color:#39ff14;padding:16px;overflow:auto;font-size:14px;line-height:1.7}
+a{color:#00e5ff}
+.lim{border:3px dashed #ff2e97;padding:14px;color:#ffc4e3}
+footer{text-align:center;padding:36px 0 50px;color:#8a6bbb;letter-spacing:.15em}
+@media(max-width:760px){.lv,.pw{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<div class="hud"><span>1UP 000000</span><span>HI-SCORE: 0 INCIDENTS</span><span>CREDIT 1</span></div>
+<h1>DEADHAND</h1><p class="sub">The one-button game your agent can't cheat</p>
+<div class="cab"><svg viewBox="0 0 240 135" role="img" aria-label="Device screen styled as an arcade game"><rect width="240" height="135" fill="#000"/>
+<g fill="#39ff14"><rect x="20" y="20" width="8" height="8"/><rect x="36" y="20" width="8" height="8"/><rect x="28" y="28" width="8" height="8"/><rect x="20" y="36" width="24" height="8"/></g>
+<text x="60" y="34" font-family="Courier New,monospace" font-size="12" fill="#ff2e97">AGENT PROCESS</text>
+<rect x="20" y="52" width="200" height="14" fill="none" stroke="#fff" stroke-width="2"/><rect x="22" y="54" width="130" height="10" fill="#ffe600"/>
+<text x="120" y="102" text-anchor="middle" font-family="Courier New,monospace" font-size="30" font-weight="700" fill="#00e5ff">40 MIN</text>
+<text x="120" y="124" text-anchor="middle" font-family="Courier New,monospace" font-size="11" fill="#ffe600">PRESS BUTTON TO CONTINUE</text></svg>
+<p>PRESS SIDE BUTTON TO CONTINUE</p></div>
+
+<h2>How to play</h2><div class="lv">
+<div><b>LEVEL 1</b>Start any job with <code>deadhand run</code> and an interval, like 40 minutes.</div>
+<div><b>LEVEL 2</b>Hit the side button before the bar empties. Each hit is an ed25519-signed "I'm here". The key never leaves the device, so the agent cannot cheat.</div>
+<div><b>GAME OVER</b>Bar empty: the process stops and the log writes down why. No continues.</div></div>
+
+<h2>Bonus stages</h2><div class="pw">
+<div><b>NIGHT RUN</b> overnight coding and research agents</div><div><b>COIN OP</b> trading and payment bots</div>
+<div><b>MAIL BOSS</b> mass mailings to real people</div><div><b>RENDER FARM</b> long renders and training</div>
+<div><b>HOME BASE</b> heating, watering, doors</div><div><b>SCRAPE-A-THON</b> scrapers and migrations</div></div>
+
+<h2>Insert coin</h2>
+<pre>cd firmware/deadhand &amp;&amp; pio run -t upload
+deadhand run --interval 40m -- your-command</pre>
+<p style="font-size:13px;margin-top:8px">Host tool tools/deadhand is still being written. Manual: <a href="../../../README.md">README</a></p>
+
+<h2>Cheat codes (the honest ones)</h2>
+<div class="lim">Prototype build. The private key is stored in ESP32 NVS with no flash encryption or secure boot; anybody holding the device can dump it over USB. The supervisor is only as strong as the host. Not tournament legal.</div>
+<footer>MIT LICENSE &middot; PRESS START</footer></div></body></html>

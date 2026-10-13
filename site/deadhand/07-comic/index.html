@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEADHAND - the comic</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#ffe14d;color:#111;font:17px/1.4 "Comic Sans MS","Chalkboard SE","Marker Felt",Arial,sans-serif;background-image:radial-gradient(#f2c500 2px,transparent 2px);background-size:16px 16px}
+.w{max-width:1040px;margin:0 auto;padding:20px}
+h1{font:900 clamp(44px,10vw,110px)/.9 Impact,"Arial Black",sans-serif;text-transform:uppercase;color:#e63946;-webkit-text-stroke:3px #111;text-shadow:6px 6px 0 #111;transform:rotate(-2deg);margin:14px 0 24px}
+.tag{font-weight:700;font-size:20px}
+.page{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:20px}
+.pn{background:#fff;border:4px solid #111;padding:14px;box-shadow:6px 6px 0 #111;position:relative}
+.a{grid-column:span 3}.b{grid-column:span 3}.c{grid-column:span 2}.d{grid-column:span 4}.e{grid-column:span 6}
+.cap{position:absolute;top:-4px;left:-4px;background:#ffe14d;border:3px solid #111;padding:2px 8px;font:700 12px Arial;text-transform:uppercase}
+.pn .cap+*{margin-top:18px}
+.bub{background:#fff;border:3px solid #111;border-radius:22px;padding:10px 14px;position:relative;margin:10px 0 18px;font-weight:700}
+.bub:after{content:"";position:absolute;left:30px;bottom:-16px;border:10px solid transparent;border-top:16px solid #111}
+.bub.r{background:#e63946;color:#fff}
+.fx{font:900 40px Impact,Arial Black,sans-serif;color:#2a9df4;-webkit-text-stroke:2px #111;transform:rotate(-6deg);display:inline-block}
+svg{width:100%;height:auto;display:block;border:3px solid #111}
+ul{padding-left:1.1em}li{margin:5px 0}
+pre{background:#111;color:#ffe14d;padding:14px;overflow:auto;font:14px/1.6 ui-monospace,Menlo,monospace}
+a{color:#e63946}
+.lim{background:#ffd9d9}
+@media(max-width:760px){.a,.b,.c,.d,.e{grid-column:span 6}h1{-webkit-text-stroke:2px #111}}
+</style></head><body><div class="w">
+<h1>Dead&shy;hand!</h1><p class="tag">The button your robot can't press. A comic in 5 panels. MIT licensed.</p>
+<div class="page">
+<div class="pn a"><span class="cap">Panel 1: midnight</span><div class="bub">I'll let the agent run all night. What could go wrong?</div>
+<svg viewBox="0 0 240 135"><rect width="240" height="135" fill="#233"/><circle cx="200" cy="30" r="16" fill="#ffe14d"/><rect x="40" y="70" width="90" height="50" fill="#444" stroke="#111" stroke-width="3"/><rect x="48" y="78" width="74" height="30" fill="#7fe" /><text x="85" y="100" text-anchor="middle" font-family="Impact" font-size="16">rm -rf?</text></svg></div>
+<div class="pn b"><span class="cap">Panel 2: 6 a.m.</span><div class="bub r">4,000 emails sent. Also it bought a domain.</div><span class="fx">OOPS!</span><p>Nobody was watching, so nothing stopped it.</p></div>
+<div class="pn c"><span class="cap">Panel 3: enter deadhand</span><p>A tiny M5 Cardputer with one big side button. The screen: how long until the agent stops.</p></div>
+<div class="pn d"><span class="cap">The gadget</span><svg viewBox="0 0 240 135" role="img" aria-label="Device screen"><rect width="240" height="135" fill="#111"/><text x="120" y="24" text-anchor="middle" font-family="Impact" font-size="14" fill="#ffe14d">STILL THERE?</text><text x="120" y="92" text-anchor="middle" font-family="Impact" font-size="56" fill="#fff">40 MIN</text><rect x="20" y="104" width="200" height="14" fill="#e63946" stroke="#fff" stroke-width="2"/><text x="120" y="115" text-anchor="middle" font-family="Arial" font-weight="700" font-size="10" fill="#fff">PRESS THE BUTTON!</text></svg></div>
+<div class="pn e"><span class="cap">How it works, True Believer</span><ul><li><b>1.</b> Wrap any job: <code>deadhand run</code> with an interval.</li><li><b>2.</b> Press the side button. It signs "I'm here" with an ed25519 key that never leaves the device. The robot can't forge it!</li><li><b>3.</b> Silence? <span class="fx" style="font-size:24px">STOP!</span> The process is killed and the log says why.</li></ul></div>
+<div class="pn a"><span class="cap">Who's the hero for?</span><ul><li>Night-shift coding agents</li><li>Trading and payment bots</li><li>Mass mailers, real people!</li><li>Long renders and training</li><li>Home automation</li><li>Scrapers and migrations</li></ul></div>
+<div class="pn b"><span class="cap">Build your own</span><pre>cd firmware/deadhand &amp;&amp; pio run -t upload
+deadhand run --interval 40m -- your-command</pre><p style="font-size:14px">Host tool in tools/deadhand: still being drawn. See the <a href="../../../README.md">README</a>.</p></div>
+<div class="pn e lim"><span class="cap">Fine print (honest!)</span><p>It's a prototype. The key lives in ESP32 NVS without flash encryption or secure boot: with the device and USB, a villain can read it. The supervisor is only as tough as your computer. Hero, not superhero.</p></div>
+</div></div></body></html>

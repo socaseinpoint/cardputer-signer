@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Deadhand Manifesto</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#f2f0ea;color:#0a0a0a;font:20px/1.5 "Helvetica Neue",Arial,sans-serif}
+.w{max-width:900px;margin:0 auto;padding:0 26px}
+.top{background:#0a0a0a;color:#f2f0ea;font:700 13px Arial;letter-spacing:.3em;text-transform:uppercase;padding:12px 0;text-align:center}
+h1{font:900 clamp(46px,11vw,128px)/1.02 "Arial Black",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.04em;margin:50px 0 20px}
+h1 mark{background:#ff3b00;color:#0a0a0a;padding:0 .08em}
+.pr{font-size:22px;border-left:10px solid #0a0a0a;padding-left:20px;margin:30px 0 44px}
+.th{display:grid;grid-template-columns:70px 1fr;gap:6px 20px;padding:18px 0;border-top:4px solid #0a0a0a}
+.th b{font:900 54px/1 "Arial Black",Impact,sans-serif;color:#ff3b00}
+.th h2{font:900 26px/1.15 "Arial Black",Impact,sans-serif;text-transform:uppercase}
+.th p{grid-column:2;font-size:18px;color:#333}
+.dev{background:#0a0a0a;padding:20px;margin:30px 0}
+.dev svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}
+h3{font:900 18px "Arial Black",Impact,sans-serif;text-transform:uppercase;letter-spacing:.1em;margin:44px 0 12px;border-top:4px solid #0a0a0a;padding-top:12px}
+ul{padding-left:1.1em;columns:2;column-gap:30px;font-size:18px}li{margin:4px 0;break-inside:avoid}
+pre{background:#0a0a0a;color:#ffd0c2;padding:18px;overflow:auto;font:14px/1.7 ui-monospace,Menlo,monospace}
+a{color:#ff3b00;font-weight:700}
+.lim{border:4px solid #0a0a0a;padding:16px;font-size:17px}
+footer{padding:40px 0 60px;font:700 12px Arial;letter-spacing:.2em;text-transform:uppercase}
+@media(max-width:700px){ul{columns:1}.th{grid-template-columns:50px 1fr}.th b{font-size:38px}}
+</style></head><body>
+<div class="top">Manifesto &middot; Open hardware &middot; MIT</div>
+<div class="w">
+<h1>Stop <mark>trusting</mark> what runs while you sleep.</h1>
+<p class="pr">We give software our money, our inboxes and our nights. We need a way to take it back that software cannot argue with. A button. A person. A signature.</p>
+
+<div class="th"><b>I</b><h2>Autonomy needs a leash.</h2><p>Every long-running process should ask, every so often, whether anyone still wants it to run.</p></div>
+<div class="th"><b>II</b><h2>The answer must be physical.</h2><p>A human presses a side button on a Cardputer. Not a prompt, not a flag, not a file. Something with weight.</p></div>
+<div class="th"><b>III</b><h2>The key never leaves.</h2><p>The press is an ed25519 signature made on the device. The agent can read everything and still cannot sign.</p></div>
+<div class="th"><b>IV</b><h2>Silence means stop.</h2><p>No signature in the interval and the process halts and writes down why. The default is off.</p></div>
+<div class="th"><b>V</b><h2>Own it.</h2><p>Open source, MIT, build and flash it yourself.</p></div>
+
+<div class="dev"><svg viewBox="0 0 240 135" role="img" aria-label="Device screen"><rect width="240" height="135" fill="#f2f0ea"/><rect width="240" height="22" fill="#ff3b00"/><text x="8" y="16" font-family="Arial Black,Impact,sans-serif" font-size="13" fill="#0a0a0a">STILL HERE?</text><text x="120" y="92" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="52" fill="#0a0a0a">40 MIN</text><text x="120" y="122" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#0a0a0a" letter-spacing="2">PRESS OR IT STOPS</text></svg></div>
+
+<h3>It is for</h3>
+<ul><li>Overnight AI agents</li><li>Trading and payment bots</li><li>Mass mailings to people</li><li>Long renders and training</li><li>Home automation</li><li>Scrapers, migrations, loops</li></ul>
+
+<h3>Join in</h3>
+<pre>cd firmware/deadhand &amp;&amp; pio run -t upload
+deadhand run --interval 40m -- your-command</pre>
+<p style="font-size:15px;margin-top:8px">The host tool tools/deadhand is still being written. Read the <a href="../../../README.md">README</a>.</p>
+
+<h3>Our own caveat</h3>
+<div class="lim">A prototype. The private key is stored in ESP32 NVS without flash encryption or secure boot, so physical access means extraction. The supervisor is only as strong as its host. We would rather say so.</div>
+<footer>Deadhand &middot; MIT</footer></div></body></html>

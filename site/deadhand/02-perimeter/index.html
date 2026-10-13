@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEADHAND - Cold War strategic reliability for your cron job</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#8c1c13;color:#f3e3b0;font:17px/1.6 Georgia,"Times New Roman",serif;background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 2px,transparent 2px 14px)}
+.w{max-width:960px;margin:0 auto;padding:0 22px}
+.top{border-bottom:4px double #f3e3b0;padding:12px 0;display:flex;justify-content:space-between;font:700 12px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase}
+.hero{text-align:center;padding:52px 0 36px}
+.star{width:84px;height:84px;margin:0 auto 14px}
+h1{font:900 clamp(38px,8vw,92px)/1 Impact,"Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#f3e3b0;text-shadow:4px 4px 0 #3b0905}
+.sub{font-style:italic;font-size:20px;margin-top:10px}
+.stamp{display:inline-block;border:3px solid #f3e3b0;padding:4px 14px;margin-top:22px;transform:rotate(-3deg);font:700 14px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.panel{background:#2b0b07;border:3px solid #f3e3b0;padding:22px;margin:30px 0;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.panel svg{width:100%;height:auto;border:4px solid #555;background:#000}
+.panel p{font-size:16px}
+h2{font:900 26px Impact,"Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:38px 0 14px;border-bottom:3px solid #f3e3b0;padding-bottom:4px}
+.ord{counter-reset:o;list-style:none;padding:0}
+.ord li{counter-increment:o;padding:12px 0 12px 56px;position:relative;border-bottom:1px dashed rgba(243,227,176,.4)}
+.ord li:before{content:"ART. " counter(o);position:absolute;left:0;top:12px;font:700 12px Arial;letter-spacing:.1em;background:#f3e3b0;color:#8c1c13;padding:2px 5px}
+.ord li{padding-left:76px}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cases div{background:rgba(0,0,0,.25);padding:14px;border-left:5px solid #f3e3b0;font-size:15px}
+.cases b{display:block;font:700 13px Arial;letter-spacing:.12em;text-transform:uppercase}
+pre{background:#000;color:#6fe36f;padding:16px;font:14px/1.7 ui-monospace,Menlo,monospace;overflow:auto;border:2px solid #f3e3b0}
+a{color:#fff}
+.lim{background:#f3e3b0;color:#3b0905;padding:18px;border:4px double #3b0905}
+.lim b{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em}
+footer{text-align:center;padding:34px 0 50px;font:12px Arial;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+@media(max-width:760px){.panel,.cases{grid-template-columns:1fr}.ord li{padding-left:0;padding-top:34px}}
+</style></head><body><div class="w">
+<div class="top"><span>Top secret (not really)</span><span>Form DH-1 / MIT</span></div>
+<div class="hero">
+<svg class="star" viewBox="0 0 100 100"><polygon points="50,4 61,36 95,36 67,56 78,90 50,69 22,90 33,56 5,36 39,36" fill="#f3e3b0"/><circle cx="50" cy="50" r="9" fill="#8c1c13"/></svg>
+<h1>Dead Hand</h1>
+<p class="sub">Strategic reliability for your overnight agent. The Soviets automated doomsday; we merely automate "stop".</p>
+<span class="stamp">Dead man's switch / Cardputer ADV</span></div>
+
+<div class="panel"><svg viewBox="0 0 240 135" role="img" aria-label="Device screen: status alert">
+<rect width="240" height="135" fill="#0a0a0a"/>
+<text x="120" y="22" text-anchor="middle" font-family="monospace" font-size="11" fill="#e4572e">PERIMETER STATUS: HOLD</text>
+<text x="120" y="76" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="46" fill="#f3e3b0">40 MIN</text>
+<text x="120" y="98" text-anchor="middle" font-family="monospace" font-size="10" fill="#f3e3b0">COMRADE, CONFIRM PRESENCE</text>
+<rect x="30" y="108" width="180" height="10" fill="none" stroke="#e4572e"/><rect x="32" y="110" width="120" height="6" fill="#e4572e"/></svg>
+<p>The agent works only while a human presses the side button of a small M5 Cardputer. Every press is signed with an ed25519 key that never leaves the device. Silence beyond the interval: the process is stopped and the reason is logged. No launch codes involved.</p></div>
+
+<h2>Operating procedure</h2>
+<ol class="ord"><li>Start your job under the supervisor with a confirmation interval, for example forty minutes.</li>
+<li>Operator presses the side button when the device beeps. The signed confirmation is verified by the host.</li>
+<li>If the operator falls asleep, defects, or loses the device, the process is stopped. A report states exactly why.</li></ol>
+
+<h2>Applicable theatres</h2>
+<div class="cases"><div><b>Night shift agents</b>Coding and research bots that might still be running at breakfast.</div>
+<div><b>Treasury operations</b>Trading and payment bots touching real money.</div>
+<div><b>Propaganda departments</b>Mass mailings and notifications to actual citizens.</div>
+<div><b>Heavy industry</b>Renders and training runs eating the GPU grid.</div>
+<div><b>Housing</b>Home automation: heating, irrigation, doors.</div>
+<div><b>Archives</b>Scrapers and long data migrations.</div></div>
+
+<h2>Deployment at home</h2>
+<pre>cd firmware/deadhand && pio run -t upload
+deadhand run --interval 40m -- your-command</pre>
+<p style="margin-top:10px;font-size:15px">The <code>deadhand</code> host tool lives in <code>tools/deadhand</code> and is still being written. Manual: <a href="../../../README.md">repository README</a>.</p>
+
+<h2>Classified limitations</h2>
+<div class="lim"><b>Prototype.</b> The private key is stored in ESP32 NVS without flash encryption or secure boot; anyone holding the device and a USB cable can read it. The supervisor runs on your host and is only as trustworthy as that host. This will not survive a determined adversary, only a sleepy one.</div>
+<footer>Sleep well, Comrade. MIT licence. Made without a single missile.</footer>
+</div></body></html>

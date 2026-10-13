@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEADHAND - a button your agent cannot press</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#111;color:#f0ece2;font:16px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+a{color:#ff8c00}
+.w{max-width:1100px;margin:0 auto;padding:0 24px}
+header{border-bottom:2px solid #f0ece2;padding:14px 0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;display:flex;justify-content:space-between}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;padding:64px 0 56px;align-items:center}
+h1{font:700 clamp(40px,7vw,84px)/.95 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:-.03em}
+h1 em{font-style:normal;background:#ff8c00;color:#111;padding:0 .12em}
+.lead{margin-top:24px;font-size:18px;max-width:34em;color:#cfcabd}
+.dev{background:#000;border:2px solid #f0ece2;border-radius:14px;padding:26px 26px 18px;box-shadow:8px 8px 0 #ff8c00}
+.dev svg{width:100%;height:auto;display:block;border:2px solid #333}
+.dev p{font-size:11px;letter-spacing:.15em;text-transform:uppercase;margin-top:12px;color:#888;display:flex;justify-content:space-between}
+h2{font-size:13px;letter-spacing:.25em;text-transform:uppercase;background:#f0ece2;color:#111;display:inline-block;padding:3px 10px;margin-bottom:24px}
+section{padding:40px 0;border-top:2px solid #333}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.st{border:2px solid #f0ece2;padding:18px}
+.st b{display:block;font-size:44px;color:#ff8c00;line-height:1}
+.st h3{margin:10px 0 6px;text-transform:uppercase;font-size:15px;letter-spacing:.08em}
+.st p{font-size:14px;color:#cfcabd}
+.uc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid #f0ece2}
+.uc div{padding:16px;border:1px solid #444;font-size:14px;color:#cfcabd}
+.uc strong{display:block;color:#ff8c00;text-transform:uppercase;font-size:13px;letter-spacing:.1em;margin-bottom:4px}
+pre{background:#000;border-left:6px solid #ff8c00;padding:18px;overflow:auto;font-size:14px;line-height:1.7}
+.lim{border:2px dashed #ff8c00;padding:18px;font-size:14px;color:#cfcabd}
+footer{padding:30px 0 50px;font-size:12px;color:#888;border-top:2px solid #f0ece2}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:36px 0}.steps,.uc{grid-template-columns:1fr}}
+</style></head><body>
+<div class="w"><header><span>DEADHAND / M5 Cardputer ADV</span><span>MIT / open firmware</span></header>
+<div class="hero"><div>
+<h1>A button your agent <em>cannot</em> press.</h1>
+<p class="lead">Long-running agents, bots and render jobs keep going only while a human taps the side button every N minutes. Each tap is signed by a key that never leaves the device. Silence stops the process and writes down why.</p>
+</div>
+<div class="dev"><svg viewBox="0 0 240 135" role="img" aria-label="Device screen: 40 minutes left">
+<rect width="240" height="135" fill="#111"/>
+<rect width="240" height="16" fill="#ff8c00"/>
+<text x="6" y="12" font-family="monospace" font-size="11" font-weight="700" fill="#111">DEADHAND  night-run</text>
+<text x="120" y="78" text-anchor="middle" font-family="monospace" font-size="15" fill="#f0ece2" letter-spacing="3">REMAINING</text>
+<text x="120" y="110" text-anchor="middle" font-family="monospace" font-size="38" font-weight="700" fill="#ff8c00">40 MIN</text>
+<rect x="10" y="26" width="220" height="10" fill="none" stroke="#f0ece2"/><rect x="12" y="28" width="160" height="6" fill="#f0ece2"/>
+<text x="10" y="56" font-family="monospace" font-size="10" fill="#888">last sign 03:12  ed25519 ok</text>
+</svg><p><span>[BTN] I'M HERE</span><span>240x135</span></p></div></div>
+
+<section><h2>How it works</h2><div class="steps">
+<div class="st"><b>1</b><h3>Wrap the job</h3><p>Start any command under <code>deadhand run</code> with an interval, say 40 minutes.</p></div>
+<div class="st"><b>2</b><h3>Press to sign</h3><p>The screen counts down. One press of the side button produces an ed25519-signed "I'm here". The key stays inside the device, so the agent cannot extend its own leash.</p></div>
+<div class="st"><b>3</b><h3>Silence stops it</h3><p>No valid signature within the interval: the process is stopped and a log line says what ran, when, and why it ended.</p></div></div></section>
+
+<section><h2>Use it for</h2><div class="uc">
+<div><strong>Overnight agents</strong>Coding agents and research loops that must not run all night unattended.</div>
+<div><strong>Money bots</strong>Trading and payment scripts that need a human pulse to keep touching funds.</div>
+<div><strong>Mass mailing</strong>Outreach and notification sends to real people, paused if nobody is watching.</div>
+<div><strong>Long renders</strong>Video, 3D and training jobs that eat a GPU while you sleep.</div>
+<div><strong>Home automation</strong>Heaters, irrigation, garage scripts that default to off.</div>
+<div><strong>Scrapers and migrations</strong>Anything that loops and could go wrong quietly.</div></div></section>
+
+<section><h2>Run it yourself</h2>
+<pre># build and flash the firmware (PlatformIO)
+cd firmware/deadhand
+pio run -t upload
+
+# supervise any command (host tool: tools/deadhand, still being written)
+deadhand run --interval 40m -- your-command</pre>
+<p style="margin-top:14px;font-size:14px">Full details in the <a href="../../../README.md">repository README</a>.</p></section>
+
+<section><h2>Honest limits</h2><div class="lim">This is a prototype. The private key sits in ESP32 NVS without flash encryption or secure boot, so anyone with the device and a USB cable can extract it. The supervisor runs on your host and is only as strong as that host's process isolation. It is a seat belt, not a vault.</div></section>
+<footer>DEADHAND - MIT licence - built on the cardputer-signer approval protocol.</footer></div>
+</body></html>

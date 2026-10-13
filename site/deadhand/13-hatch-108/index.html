@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEADHAND - enter the numbers, save the world (or just your night)</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0b0f0a;color:#9dff9d;font:16px/1.6 ui-monospace,Menlo,Consolas,monospace;background-image:radial-gradient(ellipse at 50% 0,#14240f,#0b0f0a 70%)}
+.w{max-width:960px;margin:0 auto;padding:0 22px}
+.scan{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.top{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #2a5a2a;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#5ec65e}
+.crt{margin:32px auto;max-width:640px;border:10px solid #2b2f28;border-radius:22px;background:#030803;padding:22px;box-shadow:0 0 40px rgba(80,255,80,.15),inset 0 0 60px rgba(0,0,0,.8)}
+.crt .scr{text-align:center}
+.clock{font:700 clamp(64px,16vw,150px)/1 ui-monospace,Menlo,monospace;color:#b6ffb6;text-shadow:0 0 14px #3cff3c;letter-spacing:.04em}
+.nums{margin-top:10px;letter-spacing:.3em;color:#6fe36f;font-size:15px}
+.exec{display:inline-block;margin-top:14px;border:1px solid #6fe36f;padding:3px 16px;letter-spacing:.3em;animation:bl 1.2s steps(1) infinite}
+@keyframes bl{50%{background:#6fe36f;color:#030803}}
+.glyph{margin-top:16px;font-size:28px;color:#3a7a3a;letter-spacing:.2em}
+h1{font-size:clamp(26px,5vw,44px);line-height:1.15;margin:20px 0 12px;color:#d6ffd6;text-shadow:0 0 10px rgba(60,255,60,.4)}
+h2{margin:44px 0 14px;font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:#d6ffd6;border-bottom:1px solid #2a5a2a;padding-bottom:6px}
+p,li{color:#9dff9d}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.steps div{border:1px solid #2a5a2a;padding:14px;font-size:14px;background:rgba(20,50,20,.35)}
+.steps b{font-size:30px;display:block;color:#d6ffd6}
+ul{list-style:none;padding:0;columns:2;column-gap:24px}
+li{padding:5px 0;font-size:14px;break-inside:avoid}li:before{content:"> ";color:#d6ffd6}
+pre{background:#030803;border:1px solid #2a5a2a;padding:16px;overflow:auto;font-size:14px;line-height:1.7;color:#d6ffd6}
+a{color:#d6ffd6}
+.lim{border:1px dashed #d6a64a;color:#e8c777;padding:16px;font-size:14px}
+.note{font-size:12px;color:#3a7a3a;margin-top:30px;padding-bottom:50px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}ul{columns:1}.crt{padding:14px;border-width:6px}}
+</style></head><body><div class="scan"></div><div class="w">
+<div class="top"><span>Station 3 / Operator terminal</span><span>MIT</span></div>
+<div class="crt"><div class="scr">
+<div style="font-size:12px;letter-spacing:.3em;color:#5ec65e">TIME TO NEXT ENTRY</div>
+<div class="clock">108:00</div>
+<div class="nums">4 8 15 16 23 42</div>
+<div class="exec">EXECUTE</div>
+<div class="glyph" aria-hidden="true">&#x13000; &#x13080; &#x13190; &#x131A0; &#x13250; &#x13300;</div>
+<div style="font-size:11px;color:#3a7a3a;margin-top:6px">at 00:00 the screen can only show symbols</div></div></div>
+
+<h1>Somebody has to push the button.<br>Make it a physical one.</h1>
+<p>An homage to a certain island hatch, for people whose agents also run for far too long. DEADHAND is a tiny M5 Cardputer firmware: your long-running process continues only while a human presses the side button every N minutes. Each press is signed with an ed25519 key that never leaves the device, so the agent cannot press it for itself. If the time runs out, the process is stopped and writes down why. Default interval: not 108 minutes. Yours to choose.</p>
+
+<h2>Procedure</h2><div class="steps">
+<div><b>1</b>Start the job under <code>deadhand run</code> with an interval.</div>
+<div><b>2</b>When the clock runs low, the device beeps. Press the side button: a signed "I am here" resets the clock.</div>
+<div><b>3</b>At zero, no entry: the process is stopped, the reason is logged. Nobody has to wonder what happened overnight.</div></div>
+
+<h2>Things worth keeping on a timer</h2>
+<ul><li>Overnight coding and research agents</li><li>Trading and payment bots</li><li>Mass mailings to real people</li><li>Long renders and training runs</li><li>Home automation: heat, water, doors</li><li>Scrapers, migrations, endless loops</li></ul>
+
+<h2>Enter the numbers</h2>
+<pre>cd firmware/deadhand &amp;&amp; pio run -t upload
+deadhand run --interval 40m -- your-command</pre>
+<p style="font-size:13px;margin-top:8px">The <code>deadhand</code> host tool (tools/deadhand) is still being written. See the <a href="../../../README.md">repository README</a>.</p>
+
+<h2>Warning</h2>
+<div class="lim">Prototype. The private key is in ESP32 NVS with no flash encryption or secure boot: physical access plus USB means key extraction. The supervisor is only as strong as the host. It will not save the island.</div>
+<p class="note">Fan homage. Not affiliated with, or endorsed by, any TV production. No footage, logos or scripts used. MIT licence.</p>
+</div></body></html>

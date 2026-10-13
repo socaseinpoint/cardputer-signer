@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEADHAND Model DH-1 - Owner's Manual</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#d9d2bd;color:#2a2620;font:16px/1.55 "Courier New",Courier,monospace}
+.pg{max-width:820px;margin:20px auto;background:#f1ebd6;padding:40px 46px;border:1px solid #b9b095;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.cover{text-align:center;border:4px double #2a2620;padding:30px 16px}
+.cover small{letter-spacing:.3em;text-transform:uppercase}
+.cover h1{font:700 clamp(32px,7vw,58px)/1.05 "Courier New",monospace;margin:14px 0;letter-spacing:.06em}
+.model{display:inline-block;border:2px solid #2a2620;padding:2px 14px;font-weight:700}
+h2{font-size:17px;text-transform:uppercase;letter-spacing:.12em;border-bottom:2px solid #2a2620;margin:30px 0 10px;padding-bottom:3px}
+h2 span{background:#2a2620;color:#f1ebd6;padding:0 8px;margin-right:8px}
+.fig{margin:16px 0;border:1px solid #2a2620;padding:12px;background:#fbf7e8}
+.fig svg{width:100%;max-width:520px;display:block;margin:0 auto;height:auto}
+.fig p{text-align:center;font-size:13px;margin-top:6px}
+ol,ul{padding-left:1.4em}li{margin:6px 0}
+.warn{border:3px solid #2a2620;padding:12px 16px;margin:14px 0}
+.warn b{background:#2a2620;color:#f1ebd6;padding:0 8px;margin-right:6px}
+pre{background:#fbf7e8;border:1px solid #2a2620;padding:12px;overflow:auto;font-size:14px;line-height:1.6}
+a{color:#2a2620;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14px}td{border:1px solid #2a2620;padding:5px 8px}td:first-child{width:38%;font-weight:700}
+.ft{text-align:center;font-size:12px;margin-top:30px;border-top:1px solid #2a2620;padding-top:8px}
+@media(max-width:640px){.pg{padding:22px 16px;margin:0}}
+</style></head><body><div class="pg">
+<div class="cover"><small>Owner's Manual</small><h1>DEADHAND</h1><div class="model">MODEL DH-1</div><p style="margin-top:14px">Presence confirmation unit for unattended processes</p><p style="font-size:13px;margin-top:6px">Read before use. Retain for future reference.</p></div>
+
+<h2><span>1</span>Introduction</h2>
+<p>Congratulations on your DEADHAND. This unit allows an unattended process (an AI agent, a script, a bot, a render) to continue only while an operator presses the side button at regular intervals. Each press is signed by an ed25519 key sealed inside the unit. The process cannot press the button, and cannot sign for you.</p>
+<div class="fig"><svg viewBox="0 0 240 135" role="img" aria-label="Figure 1, display"><rect width="240" height="135" fill="#e9e2c8" stroke="#2a2620" stroke-width="3"/><text x="10" y="18" font-family="Courier New,monospace" font-size="10" fill="#2a2620">TIME REMAINING</text><text x="120" y="78" text-anchor="middle" font-family="Courier New,monospace" font-size="40" font-weight="700" fill="#2a2620">40 MIN</text><rect x="14" y="94" width="212" height="10" fill="none" stroke="#2a2620"/><rect x="16" y="96" width="140" height="6" fill="#2a2620"/><text x="120" y="124" text-anchor="middle" font-family="Courier New,monospace" font-size="10" fill="#2a2620">PRESS TO CONFIRM</text></svg><p>Fig. 1 - Display, normal operation</p></div>
+
+<h2><span>2</span>Operation</h2>
+<ol><li>Start the process with the supervisor, selecting a confirmation interval (for example 40 minutes).</li>
+<li>Observe the display. A short tone sounds shortly before the interval ends. Press the side button once.</li>
+<li>If no confirmation is received within the interval, the supervisor stops the process and records the reason in its log.</li></ol>
+
+<h2><span>3</span>Applications</h2>
+<ul><li>Overnight coding and research agents</li><li>Trading and payment bots</li><li>Mass mailings to real people</li><li>Long renders and training runs</li><li>Home automation: heating, irrigation, doors</li><li>Scrapers and data migrations</li></ul>
+
+<h2><span>4</span>Installation</h2>
+<pre>cd firmware/deadhand
+pio run -t upload
+
+deadhand run --interval 40m -- your-command</pre>
+<p style="font-size:14px;margin-top:6px">Requires PlatformIO and an M5 Cardputer ADV. The host program (tools/deadhand) is in preparation. See also the <a href="../../../README.md">repository README</a>.</p>
+
+<h2><span>5</span>Specifications</h2>
+<table><tr><td>Hardware</td><td>M5 Cardputer ADV, ESP32-S3</td></tr><tr><td>Display</td><td>240 x 135 px</td></tr><tr><td>Signature</td><td>ed25519, key generated on the device</td></tr><tr><td>Interval</td><td>Set by the operator</td></tr><tr><td>Licence</td><td>MIT, open source</td></tr></table>
+
+<div class="warn"><b>CAUTION</b>This unit is a prototype. The private key is stored in ESP32 NVS without flash encryption or secure boot. Anyone with physical access and a USB cable can extract it. The supervisor is only as secure as the computer it runs on. Do not rely on this unit for safety-critical applications.</div>
+<div class="ft">DEADHAND DH-1 &middot; Page 1 of 1 &middot; Printed in an unspecified location</div>
+</div></body></html>
