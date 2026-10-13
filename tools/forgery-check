@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # forgery-check RESPONSE.json [--pub PUB] [--nonces F] [--journal F]
-# (а) подделка текста -> ожидаем bad_sig; (б) повтор исходного -> ожидаем replay
-# (исходный ответ уже должен быть принят один раз, как это делает cardputer-sign).
+# (a) forged text -> expect bad_sig; (b) repeat of the original -> expect replay
+# (the original reply must already have been accepted once, as cardputer-sign does).
 set -u
 D="$(cd "$(dirname "$0")/.." && pwd)"
 R="${1:?usage: forgery-check RESPONSE.json [--pub P] [--nonces F] [--journal F]}"; shift
@@ -16,10 +16,10 @@ d=json.load(open(sys.argv[1])); d["msg"]["text"]=sys.argv[3]
 json.dump(d,open(sys.argv[2],"w"))
 PY
 V="$D/signcheck/signcheck"
-echo "(а) подделка: текст -> «${FORGED_TEXT}»"
+echo "(a) forgery: text -> «${FORGED_TEXT}»"
 out=$("$V" verify "$T/forged.json" --kind "$KIND" --id "$ID" --text "$FORGED_TEXT" --expect-choice yes "$@" 2>&1); rc=$?
 echo "$out (exit=$rc)"; a=0; echo "$out" | grep -q bad_sig && [ $rc -eq 1 ] && a=1
-echo "(б) повтор исходного"
+echo "(b) replay of the original"
 out=$("$V" verify "$R" --kind "$KIND" --id "$ID" --text "$TEXT" --expect-choice yes "$@" 2>&1); rc=$?
 echo "$out (exit=$rc)"; b=0; echo "$out" | grep -q replay && [ $rc -eq 1 ] && b=1
 [ $a = 1 ] && [ $b = 1 ] && { echo "FORGERY-CHECK PASS: bad_sig + replay"; exit 0; }

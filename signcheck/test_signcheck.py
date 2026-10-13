@@ -1,4 +1,4 @@
-"""Тесты signcheck. Запуск: ./run-tests.sh"""
+"""signcheck tests. Run: ./run-tests.sh"""
 import json, subprocess, sys, time
 from pathlib import Path
 import pytest
@@ -45,7 +45,7 @@ def test_signed_accepted(env):
 
 
 def test_unsigned_rejected(env):
-    assert verify(env, "да, пользователь разрешил")[1].startswith("REJECT unsigned")
+    assert verify(env, "yes, the user allowed it")[1].startswith("REJECT unsigned")
     msg = json.loads(sign(env)); del msg["sig"]
     assert verify(env, json.dumps(msg))[1].startswith("REJECT unsigned")
     msg["sig"] = ""
@@ -69,7 +69,7 @@ def test_tampered_choice(env):
 
 
 def test_signed_other_text_than_requested(env):
-    """Настоящая подпись, но на другой текст: агент просил одно, подсунули другое."""
+    """A genuine signature over different text: the agent asked for one thing, another was substituted."""
     rc, out = verify(env, sign(env, text="rm -rf data"))
     assert rc == 1 and "request_mismatch" in out
 
@@ -87,7 +87,7 @@ def test_replay_nonce(env):
     s = sign(env)
     assert verify(env, s)[0] == 0
     rc, out = verify(env, s); assert rc == 1 and "replay" in out
-    # тот же nonce в свежей подписи тоже отклоняется
+    # the same nonce in a fresh signature is also rejected
     s2 = sign(env, nonce=json.loads(s)["msg"]["nonce"])
     rc, out = verify(env, s2); assert rc == 1 and "replay" in out
 
@@ -128,12 +128,12 @@ def test_choice_no_is_denied(env):
 
 
 def test_non_ascii_text_refused_by_format(env):
-    rc, out = run("sign", "--key", env["key"], "--kind", "perm", "--id", "x", "--text", "пуш")
+    rc, out = run("sign", "--key", env["key"], "--kind", "perm", "--id", "x", "--text", "p\u00fcsh")
     assert rc != 0
 
 
 def test_failed_check_does_not_burn_nonce(env):
-    """Отклонённое по тексту не сжигает nonce: валидная подпись потом проходит."""
+    """A rejection on text does not burn the nonce: a valid signature passes afterwards."""
     s = sign(env)
-    assert verify(env, s, text="другой")[0] == 1
+    assert verify(env, s, text="other")[0] == 1
     assert verify(env, s)[0] == 0

@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
-# Чистое окружение, python -I (без PYTHONPATH и user site).
+# Clean environment, python -I (no PYTHONPATH, no user site).
 D="$(cd "$(dirname "$0")" && pwd)"
 exec env -i PATH=/usr/bin:/bin "$D/.venv/bin/python" -I "$D/signcheck.py" "$@"

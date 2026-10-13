@@ -1,12 +1,12 @@
-# Формат подписанного ответа v1 
+# Signed reply format v1
 
-Подписываем то, что показало устройство: вид, id, выбор, nonce, время и текст запроса.
+What is signed is what the device showed: kind, id, choice, nonce, time and the request text.
 
-Поля msg: `v`="v1", `kind` (answer|perm|go|order), `id` (до 64 знаков [A-Za-z0-9._:@/-]), `choice` (yes, no, буква варианта; до 16), `nonce` (16..64 hex, одноразовый), `iat` и `exp` (unix-секунды, целые; exp-iat не больше 600), `text` (печатный ASCII, 1..156 знаков = 6 строк по 26; не влезает, значит отказ, а не обрезка).
+`msg` fields: `v`="v1", `kind` (answer|perm|go|order), `id` (up to 64 characters of [A-Za-z0-9._:@/-]), `choice` (yes, no, or an option letter; up to 16), `nonce` (16..64 hex, single use), `iat` and `exp` (unix seconds, integers; exp-iat at most 600), `text` (printable ASCII, 1..156 characters = 6 lines of 26; text that does not fit is a refusal, not a truncation).
 
-Каноничные байты, которые подписывает ed25519: `signcheck/v1\n` + строки через `\n` без хвостового перевода: `v1, kind, id, choice, nonce, iat, exp, text`. Любое поле строго проверяется до подписи/проверки, поэтому одно сообщение даёт одни байты. Префикс `signcheck/v1\n` отделяет подпись от любых других данных этим ключом.
+Canonical bytes signed with ed25519: `signcheck/v1\n` + the lines joined with `\n`, no trailing newline: `v1, kind, id, choice, nonce, iat, exp, text`. Every field is validated strictly before signing/verifying, so one message yields exactly one byte string. The `signcheck/v1\n` prefix separates this signature from any other data signed with the same key.
 
-Ответ устройства (одна строка JSON): `{"msg": {...поля...}, "sig": "<base64 64 байта>", "fp": "<16 hex отпечаток>"}`.
+Device reply (one JSON line): `{"msg": {...fields...}, "sig": "<base64, 64 bytes>", "fp": "<16 hex fingerprint>"}`.
 
-Правила verify: подпись верна, ключ не отозван, kind/id/text совпадают с тем, что агент спрашивал (иначе «подписано не то»), окно времени (допуск часов 30 с), nonce не использован (записывается только после всех проверок), тестовый ключ не принимается для вида go. Решение «нет» (`choice`≠ожидаемого) возвращает DENY, код 3.
-Коды выхода: 0 принято, 1 отклонено (REJECT код: причина), 3 подпись верна, но выбор не тот.
+`verify` rules: the signature is valid, the key is not revoked, kind/id/text match what the agent asked (otherwise "signed something other than requested"), the time window holds (30 s clock skew tolerance), the nonce is unused (it is recorded only after all other checks pass), and a test key is not accepted for kind `go`. A "no" decision (`choice` differs from the expected one) returns DENY, exit code 3.
+Exit codes: 0 accepted, 1 rejected (`REJECT <code>: <reason>`), 3 signature valid but a different choice.
