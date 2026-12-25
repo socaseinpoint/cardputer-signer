@@ -56,6 +56,10 @@ See [signcheck/FORMAT.md](signcheck/FORMAT.md) for the signed message format and
 
 This is a prototype. The private key is stored in ESP32 NVS in plain form: no flash encryption, no secure boot, no eFuse protection. Anyone with physical access and a USB cable can extract it. Do not treat it as a production trust anchor. Keys marked `test: true` are rejected for the `go` kind.
 
+## More
+
+Other things we make: [currentharness.com/products](https://currentharness.com/products?from=gh).
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
